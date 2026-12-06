@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BLOCK ARENA // 2D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Block Arena game"></canvas>
+
+  <header class="hud">
+    <section class="brand panel">
+      <div class="brand-mark">BA</div>
+      <div><strong>BLOCK ARENA</strong><small>FRONTIER SECTOR // 02</small></div>
+    </section>
+    <section class="stats panel">
+      <div><small>CRYSTALS</small><strong id="crystals">0</strong></div>
+      <div><small>BLOCKS</small><strong id="blockCount">12</strong></div>
+      <div><small>PLAYERS</small><strong id="players">1</strong></div>
+    </section>
+    <section class="connection panel"><i id="dot"></i><span id="status">CONNECTING</span></section>
+  </header>
+
+  <aside class="side-panel panel">
+    <div class="section-title">FIELD KIT</div>
+    <div class="kit-list">
+      <button class="kit active" data-kit="Runner"><b>01</b><span><strong>RUNNER</strong><small>Fast movement</small></span></button>
+      <button class="kit" data-kit="Builder"><b>02</b><span><strong>BUILDER</strong><small>Extra blocks</small></span></button>
+      <button class="kit" data-kit="Explorer"><b>03</b><span><strong>EXPLORER</strong><small>Higher jump</small></span></button>
+    </div>
+    <div class="section-title objective-title">CURRENT OBJECTIVE</div>
+    <p class="objective">Collect crystals and reach the glowing checkpoints. Build your own route through the arena.</p>
+    <div class="objective-progress"><span id="progress"></span></div>
+    <small class="muted" id="objectiveText">0 / 5 crystals collected</small>
+  </aside>
+
+  <footer class="bottom-ui">
+    <div class="inventory panel">
+      <div class="inventory-heading"><span>INVENTORY</span><small>I TOGGLE</small></div>
+      <div id="hotbar" class="hotbar">
+        <button class="slot selected" data-slot="0"><small>1</small><span class="block-icon stone"></span><b id="stoneCount">12</b></button>
+        <button class="slot" data-slot="1"><small>2</small><span class="block-icon metal"></span><b id="metalCount">4</b></button>
+        <button class="slot" data-slot="2"><small>3</small><span class="crystal-icon"></span><b id="crystalCount">0</b></button>
+        <button class="slot empty" data-slot="3"><small>4</small><span>＋</span><b>—</b></button>
+        <button class="slot empty" data-slot="4"><small>5</small><span>＋</span><b>—</b></button>
+      </div>
+      <div class="inventory-full" id="inventoryFull">
+        <div class="inventory-full-head"><strong>FIELD INVENTORY</strong><button id="closeInventory">CLOSE ✕</button></div>
+        <div class="inventory-grid">
+          <div class="inventory-item"><span class="block-icon stone"></span><strong>Reinforced stone</strong><b id="invStone">12</b></div>
+          <div class="inventory-item"><span class="block-icon metal"></span><strong>Brushed alloy</strong><b id="invMetal">4</b></div>
+          <div class="inventory-item"><span class="crystal-icon"></span><strong>Energy crystal</strong><b id="invCrystal">0</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="controls panel"><b>W A S D</b> MOVE <b>SPACE</b> JUMP <b>RIGHT CLICK</b> BUILD <b>E</b> BREAK <b>I</b> INVENTORY</div>
+  </footer>
+
+  <div id="overlay" class="overlay">
+    <div class="start-card">
+      <div class="eyebrow">MULTIPLAYER SANDBOX // BUILD 2.0</div>
+      <h1>BLOCK <em>ARENA</em></h1>
+      <p>A precision-built block world. Explore the sector, collect energy crystals, build routes and race other players to the checkpoints.</p>
+      <label for="playerName">CALLSIGN</label>
+      <input id="playerName" maxlength="16" value="Player" autocomplete="off">
+      <button id="joinButton" class="primary">ENTER THE ARENA <span>↗</span></button>
+      <div class="card-foot"><span>REAL-TIME MULTIPLAYER</span><span>SECTOR 02 / ONLINE</span></div>
+    </div>
+  </div>
+  <script src="client.js"></script>
+</body>
+</html>

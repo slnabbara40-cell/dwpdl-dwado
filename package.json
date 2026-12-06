@@ -1,0 +1,13 @@
+{
+  "name": "block-arena-rebuilt",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A polished 2D multiplayer block arena sandbox",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
